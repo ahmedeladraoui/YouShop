@@ -58,7 +58,7 @@ if (count($produits) > 0) {
               <li class="flex flex-wrap items-center gap-4 p-4">
                 <img src="../images/<?= htmlspecialchars($produit['image'] ?? '') ?>" class="h-16 w-16 shrink-0 rounded-md bg-sky-100 object-cover">
                 <div class="grow">
-                  <p class="font-bold"><?= htmlspecialchars($produit['nom'] ?? '') ?></p>
+                  <a href="../Frontoffice/produit.php?id=<?= $produit['id'] ?>" class="hover:text-indigo-600"><?= htmlspecialchars($produit['nom']) ?></a>
                   <p class="text-sm text-slate-500"><?= $produit['prix'] ?? 0 ?> DH</p>
                 </div>
 
