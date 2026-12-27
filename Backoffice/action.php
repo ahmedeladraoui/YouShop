@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once '../config.php';
 require_once 'validation.php';
 require_once 'edit.php';
 require_once 'ajouter.php';
