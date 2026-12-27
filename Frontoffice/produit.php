@@ -45,15 +45,12 @@ if ($id !== '') {
         </div>
         <p class="text-3xl font-black"><?= htmlspecialchars($produit['prix']) ?? '' ?> DH</p>
         <p class="leading-relaxed"><?= htmlspecialchars($produit['description']) ?? '' ?></p>
-        <form action="panier.html" class="flex items-end gap-3">
-          <div class="w-24">
-            <div><label for="quantite" class="mb-1 block text-sm font-semibold">Quantité</label><input id="quantite" name="quantite" type="number" value="1" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2" min="1"></div>
-          </div>
-          <form action="" method="post">
+
+          <form action="../Frontoffice/add_to_cart.php" method="post">
             <input type="hidden" name="id" value="<?= $produit['id'] ?>">
             <button class="inline-block rounded-md bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-900">Ajouter au panier</button>
           </form>
-        </form>
+        
       </div>
     </div>
   </main>
