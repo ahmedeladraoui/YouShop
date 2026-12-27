@@ -31,6 +31,7 @@ create table associer(
     Foreign Key (tag_id) REFERENCES tags(id)
     on delete CASCADE
 );
+alter table associer RENAME to produits_tags;
 
 
 insert into categories(nom,description) VALUES
@@ -61,3 +62,46 @@ INSERT INTO produits(nom, description, prix, quantite,image , categorie_id) VALU
 ('Winter Jacket', 'Warm waterproof winter jacket', 480, 11, 'headsphone.webp', 4),
 ('Wall Clock', 'Modern minimalist decorative wall clock', 130, 19, 'headsphone.webp', 3),
 ('Laptop Sleeve', 'Protective padded laptop carrying sleeve', 110, 24, 'headsphone.webp', 5);
+
+-- Insert Tags
+INSERT INTO tags(nom) VALUES
+('Gaming'),
+('Wireless'),
+('Computer'),
+('Accessories'),
+('Audio'),
+('Fashion'),
+('Sports'),
+('Fitness'),
+('Smart'),
+('Home'),
+('Office'),
+('Lighting'),
+('Storage'),
+('Mobile'),
+('Power');
+
+-- Associate Products with Tags
+INSERT INTO associer(produit_id, tag_id) VALUES
+(1, 2), (1, 3), (1, 4),
+(2, 1), (2, 3), (2, 4),
+(3, 3), (3, 4), (3, 9),
+(4, 2), (4, 5), (4, 4),
+(5, 3), (5, 4), (5, 11),
+(6, 6), (6, 10),
+(7, 6), (7, 10),
+(8, 7), (8, 8),
+(9, 7), (9, 13),
+(10, 9), (10, 8), (10, 2),
+(11, 10), (11, 12), (11, 11),
+(12, 7), (12, 8),
+(13, 14), (13, 4),
+(14, 14), (14, 15), (14, 4),
+(15, 11), (15, 10),
+(16, 7), (16, 8),
+(17, 3), (17, 11), (17, 9),
+(18, 6), (18, 10),
+(19, 10), (19, 12),
+(20, 3), (20, 4), (20, 13);
+
+SELECT p.*,c.nom as categorie, GROUP_CONCAT(t.nom SEPARATOR ', ') AS tags FROM produits p JOIN produits_tags a ON p.id = a.produit_id LEFT JOIN tags t ON a.tag_id = t.id left join categories c on p.categorie_id = c.id GROUP BY p.id, p.nom
