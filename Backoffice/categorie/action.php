@@ -1,5 +1,5 @@
 <?php
-require '../config.php';
+require '../../config.php';
 require 'ajouter.php';
 require 'update.php';
 

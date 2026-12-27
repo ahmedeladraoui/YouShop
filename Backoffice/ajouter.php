@@ -1,7 +1,7 @@
 <?php
 
 function ajouterProduit($data,$pdo){
-    require_once 'config.php';
+    require_once '../config.php';
 
     $nom = $_POST['nom'];
     $description = $_POST['description'];
@@ -11,7 +11,7 @@ function ajouterProduit($data,$pdo){
     $categorie = $_POST['categorie'];
     $image = $_FILES['image'];
 
-    move_uploaded_file($image['tmp_name'], 'images/' . $image['name']);
+    move_uploaded_file($image['tmp_name'], '../images/' . $image['name']);
 
     try{
         $query = "INSERT into produits(nom,description,prix,quantite,image,categorie_id) values (?, ?, ?, ?, ?, ?)";

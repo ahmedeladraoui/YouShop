@@ -1,5 +1,5 @@
 <?php
-include 'config.php';
+include '../config.php';
 $query = "SELECT p.*,COUNT(p.id) as nombreProduit,c.nom as categorie, GROUP_CONCAT(t.nom SEPARATOR ', ') AS tags FROM produits p JOIN produits_tags a ON p.id = a.produit_id LEFT JOIN tags t ON a.tag_id = t.id left join categories c on p.categorie_id = c.id GROUP BY p.id, p.nom";
 $stmt = $pdo->prepare($query);
 $stmt->execute();
@@ -137,7 +137,7 @@ $categories = $stmt->fetchAll();
                 <tr class="hover:bg-slate-50">
                   <td class="px-5 py-4">
                     <div class="flex items-center gap-3">
-                      <img src="images/<?= $p['image'] ?>" alt="<?php echo htmlspecialchars($p['nom']) ?>" class="h-14 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-100 object-cover" />
+                      <img src="../images/<?= $p['image'] ?>" alt="<?php echo htmlspecialchars($p['nom']) ?>" class="h-14 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-100 object-cover" />
                       <div class="max-w-xs">
                         <a href="produit.html" class="font-semibold text-slate-900 hover:text-indigo-600"><?= htmlspecialchars($p['nom']) ?></a>
                         <p class="line-clamp-2 text-xs text-slate-500">
@@ -199,11 +199,11 @@ $categories = $stmt->fetchAll();
               <li class="flex items-center justify-between p-3">
                 <span class="font-medium"><?= $categorie['nom'] ?></span>
                 <span class="flex gap-3">
-                  <form action="../categorie/form.php" method="post">
+                  <form action="./categorie/form.php" method="post">
                     <input type="hidden" name="idcat" value="<?= $categorie['id'] ?? '' ?>">
                     <button class="text-slate-600 hover:text-indigo-600 hover:underline cursor-pointer">Modifier</button>
                   </form>
-                  <form action="../categorie/delete.php" method="post" onsubmit="return confirm('Supprimer ce produit ?')">
+                  <form action="./categorie/delete.php" method="post" onsubmit="return confirm('Supprimer ce produit ?')">
                     <input type="hidden" name="id" value="<?= $categorie['id'] ?>">
                     <button class="text-red-600 hover:underline">Supprimer</button>
                   </form>
